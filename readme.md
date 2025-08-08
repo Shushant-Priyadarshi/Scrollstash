@@ -1,11 +1,8 @@
 # 📍 ScrollStash
 
 > A beautiful Chrome extension that saves your scroll position on any webpage - like bookmarks, but for your exact reading position!
-
-
-
-https://github.com/user-attachments/assets/ecb05b06-f659-4bc3-b576-5e1ec914a968
-
+<img width="1251" height="690" alt="Screenshot 2025-08-09 at 12 57 04 AM" src="https://github.com/user-attachments/assets/647ba09d-b951-4b47-b95c-4dddded5db77" />
+<img width="1241" height="660" alt="Screenshot 2025-08-09 at 12 57 11 AM" src="https://github.com/user-attachments/assets/baaf2857-d3e6-44c3-99c7-8cfbb07099c1" />
 
 
 ## 🚀 The Problem
