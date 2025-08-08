@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      width: 280px;
+      padding: 20px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: black;
+      color: #333;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      min-height: 320px;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    body::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      z-index: -1;
+      border-radius: 16px;
+    }
+    
+    .header {
+      text-align: center;
+      margin-bottom: 24px;
+      font-size: 24px;
+      font-weight: 700;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -0.5px;
+    }
+    
+    .icon {
+      width: 32px;
+      height: 32px;
+      margin: 0 auto 12px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 18px;
+      font-weight: bold;
+    }
+    
+    .button-container {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    
+    button {
+      width: 100%;
+      padding: 14px 20px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 600;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+      font-family: inherit;
+      letter-spacing: 0.5px;
+    }
+    
+    button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.5s;
+    }
+    
+    button:hover::before {
+      left: 100%;
+    }
+    
+    #saveBtn {
+      background: linear-gradient(135deg, #4CAF50, #45a049);
+      color: white;
+      box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+    }
+    
+    #saveBtn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(76, 175, 80, 0.4);
+    }
+    
+    #saveBtn:active {
+      transform: translateY(0);
+    }
+    
+    #goToBtn {
+      background: linear-gradient(135deg, #2196F3, #1976D2);
+      color: white;
+      box-shadow: 0 4px 15px rgba(33, 150, 243, 0.3);
+    }
+    
+    #goToBtn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(33, 150, 243, 0.4);
+    }
+    
+    #goToBtn:active:not(:disabled) {
+      transform: translateY(0);
+    }
+    
+    #goToBtn:disabled {
+      background: linear-gradient(135deg, #e0e0e0, #bdbdbd);
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+    
+    .status {
+      text-align: center;
+      margin: 16px 0;
+      font-size: 13px;
+      color: #666;
+      font-weight: 500;
+      padding: 8px 12px;
+      background: rgba(255, 255, 255, 0.7);
+      border-radius: 8px;
+      border: 1px solid rgba(0, 0, 0, 0.05);
+    }
+    
+    .saved-position {
+      background: linear-gradient(135deg, #e8f5e8, #f1f8e9);
+      padding: 16px;
+      border-radius: 12px;
+      margin: 12px 0;
+      font-size: 12px;
+      border: 1px solid #c8e6c9;
+      box-shadow: 0 2px 8px rgba(76, 175, 80, 0.1);
+    }
+    
+    .saved-position strong {
+      color: #2e7d32;
+      font-weight: 600;
+    }
+    
+    .saved-position small {
+      color: #558b2f;
+      opacity: 0.8;
+    }
+    
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.1), transparent);
+      margin: 16px 0;
+    }
+    
+    /* Pulse animation for successful actions */
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+    
+    .pulse {
+      animation: pulse 0.3s ease-in-out;
+    }
+    
+    /* Success state styling */
+    .status.success {
+      background: linear-gradient(135deg, #e8f5e8, #f1f8e9);
+      color: #2e7d32;
+      border-color: #c8e6c9;
+    }
+    
+    .status.error {
+      background: linear-gradient(135deg, #ffebee, #fce4ec);
+      color: #c62828;
+      border-color: #ffcdd2;
+    }
+    
+    .status.info {
+      background: linear-gradient(135deg, #e3f2fd, #e1f5fe);
+      color: #1565c0;
+      border-color: #bbdefb;
+    }
+    
+    /* Micro-interactions */
+    button, .status, .saved-position {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+  </style>
+</head>
+<body>
+  <div class="icon">📍</div>
+  <h3 class="header">ScrollStash</h3>
+  
+  <div class="button-container">
+    <button id="saveBtn">💾 Save Position</button>
+    <button id="goToBtn" disabled>🎯 Go To Saved Position</button>
+  </div>
+  
+  <div class="divider"></div>
+  
+  <div id="status" class="status">No position saved</div>
+  <div id="savedPosition" class="saved-position" style="display: none;"></div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>
